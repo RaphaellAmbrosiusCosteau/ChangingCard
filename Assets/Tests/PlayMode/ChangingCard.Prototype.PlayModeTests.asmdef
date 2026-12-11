@@ -1,0 +1,5 @@
+{
+  "name": "ChangingCard.Prototype.PlayModeTests",
+  "references": ["ChangingCard.Prototype", "Unity.InputSystem"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

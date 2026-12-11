@@ -1,0 +1,4 @@
+{
+  "name": "ChangingCard.Prototype",
+  "references": ["Unity.InputSystem", "Unity.ugui"]
+}
