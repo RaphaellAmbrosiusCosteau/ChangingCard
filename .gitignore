@@ -39,6 +39,3 @@ crashlytics-buildsettings.txt
 # Art source byproducts
 *.blend1
 __pycache__/
-
-# Local tool settings
-.claude/settings.local.json

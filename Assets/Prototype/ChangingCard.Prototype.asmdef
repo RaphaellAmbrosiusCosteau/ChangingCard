@@ -1,4 +1,4 @@
 {
   "name": "ChangingCard.Prototype",
-  "references": ["Unity.InputSystem", "Unity.ugui"]
+  "references": ["ChangingCard.Battle.Core", "ChangingCard.Battle.Presentation", "Unity.InputSystem", "Unity.ugui"]
 }
