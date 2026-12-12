@@ -16,6 +16,7 @@ namespace ChangingCard.Battle
             Owner = owner;
             MaxHealth = definition.Health;
             Health = MaxHealth;
+            Lane = -1;
         }
 
         /// <summary>Номер экземпляра.</summary>
@@ -28,10 +29,19 @@ namespace ChangingCard.Battle
         public BattleSide Owner { get; }
 
         /// <summary>Текущее здоровье экземпляра.</summary>
-        public int Health { get; }
+        public int Health { get; internal set; }
 
         /// <summary>Максимальное здоровье экземпляра.</summary>
         public int MaxHealth { get; }
+
+        /// <summary>Индекс занятой линии или -1, если карта вне поля.</summary>
+        public int Lane { get; internal set; }
+
+        /// <summary>Номер раунда, в котором карта заняла линию.</summary>
+        public int PlacedRound { get; internal set; }
+
+        /// <summary>Находится ли карта на поле.</summary>
+        public bool IsOnBoard => Lane >= 0;
 
         /// <summary>Базовая атака экземпляра.</summary>
         public int BaseAttack => Definition.Attack;

@@ -35,4 +35,37 @@ namespace ChangingCard.Battle
         /// <summary>Босс (дальняя сторона стола).</summary>
         Boss = 1
     }
+
+    /// <summary>
+    /// Фаза текущего раунда.
+    /// </summary>
+    public enum BattlePhase
+    {
+        /// <summary>Бой ещё не начат.</summary>
+        NotStarted = 0,
+
+        /// <summary>Розыгрыш карт игроком.</summary>
+        PlayerTurn = 1,
+
+        /// <summary>Одновременные атаки.</summary>
+        Combat = 3,
+
+        /// <summary>Бой завершён победой или поражением.</summary>
+        Finished = 4
+    }
+
+    /// <summary>
+    /// Итог боя.
+    /// </summary>
+    public enum BattleOutcome
+    {
+        /// <summary>Бой продолжается.</summary>
+        None = 0,
+
+        /// <summary>Игрок выиграл бой.</summary>
+        Victory = 1,
+
+        /// <summary>Игрок проиграл бой.</summary>
+        Defeat = 2
+    }
 }

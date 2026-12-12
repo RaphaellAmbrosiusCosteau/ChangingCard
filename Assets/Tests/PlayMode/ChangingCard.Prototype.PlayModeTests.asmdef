@@ -1,5 +1,0 @@
-{
-  "name": "ChangingCard.Prototype.PlayModeTests",
-  "references": ["ChangingCard.Prototype", "ChangingCard.Battle.Core", "ChangingCard.Battle.Presentation", "Unity.InputSystem", "Unity.TextMeshPro"],
-  "optionalUnityReferences": ["TestAssemblies"]
-}

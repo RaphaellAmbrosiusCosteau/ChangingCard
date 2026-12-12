@@ -44,7 +44,7 @@ namespace ChangingCard.Battle.Presentation
             statusText.text = definition.Role;
             costText.text = definition.Cost.ToString(CultureInfo.InvariantCulture);
             attackText.text = card.BaseAttack.ToString(CultureInfo.InvariantCulture);
-            healthText.text = card.Health.ToString(CultureInfo.InvariantCulture);
+            RefreshHealth();
             nameText.color = costText.color = attackText.color = healthText.color = Parchment;
             statusText.color = Ink;
 
@@ -56,6 +56,12 @@ namespace ChangingCard.Battle.Presentation
             ApplyTint(costBadge, costColor);
             ApplyTint(attackBadge, attackColor);
             ApplyTint(healthBadge, healthColor);
+        }
+
+        /// <summary>Обновляет текущее здоровье карты после ударов.</summary>
+        public void RefreshHealth()
+        {
+            healthText.text = Card.Health.ToString(CultureInfo.InvariantCulture);
         }
 
         /// <summary>Задаёт оттенок отдельному элементу карты через свойства его рендерера.</summary>

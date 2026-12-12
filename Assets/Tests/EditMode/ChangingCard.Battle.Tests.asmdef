@@ -1,0 +1,6 @@
+{
+  "name": "ChangingCard.Battle.Tests",
+  "references": ["ChangingCard.Battle.Core"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}
