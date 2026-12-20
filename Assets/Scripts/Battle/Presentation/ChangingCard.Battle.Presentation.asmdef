@@ -1,4 +1,0 @@
-{
-  "name": "ChangingCard.Battle.Presentation",
-  "references": ["ChangingCard.Battle.Core", "Unity.InputSystem", "Unity.TextMeshPro", "Unity.ugui"]
-}

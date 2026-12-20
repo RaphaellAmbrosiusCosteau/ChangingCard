@@ -6,6 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 9e8a2d0bc8301284cbbeca904c25755a
+  - enabled: 1
     path: Assets/Scenes/Saloon.unity
     guid: 6fb0ff588a1c8854ca62c9eda35616dc
-  m_configObjects: {}
+  - enabled: 1
+    path: Assets/Scenes/Train.unity
+    guid: 0a7c67168f867d44bad32a0d5bfbea6c
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -25,12 +25,19 @@ MonoBehaviour:
     cardsDrawnPerTurn: 1
     consumableOffersPerRound: 2
   playerDeck: {fileID: 11400000, guid: 4475178f6f643554b89b3318def1bf9d, type: 2}
-  consumablePool: []
+  consumablePool:
+  - {fileID: 11400000, guid: 039eddd5424591c4f89a09beaa7942b4, type: 2}
+  - {fileID: 11400000, guid: a5e2605c8b6a7794aa11e93b3ed5cbb7, type: 2}
+  - {fileID: 11400000, guid: fa75bd22192203b4cacfd4ad702a4269, type: 2}
+  - {fileID: 11400000, guid: 126d96075f935e4488948105ef631215, type: 2}
+  - {fileID: 11400000, guid: 4e186ae870829484d9c20481aea8c74a, type: 2}
   boss: {fileID: 11400000, guid: e11ee091f4c45194786e74ad5c2d3498, type: 2}
   bosses:
   - {fileID: 11400000, guid: e11ee091f4c45194786e74ad5c2d3498, type: 2}
-  defaultActiveItem: {fileID: 0}
-  activeItems: []
+  defaultActiveItem: {fileID: 11400000, guid: 8945ec70c636d8f4e9d478a5d7e26054, type: 2}
+  activeItems:
+  - {fileID: 11400000, guid: 8945ec70c636d8f4e9d478a5d7e26054, type: 2}
+  - {fileID: 11400000, guid: ee5b8a019114d5e489b17f112bc6356f, type: 2}
   cardCatalog: {fileID: 11400000, guid: 871416f049d17964e9e75cd07dba93d2, type: 2}
   cardSets:
   - {fileID: 11400000, guid: 8411b7adffbe3334685bb767fa0ea8ea, type: 2}

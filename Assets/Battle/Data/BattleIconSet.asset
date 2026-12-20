@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fca6725f5620031458e862565f002aa6, type: 3}
+  m_Name: BattleIconSet
+  m_EditorClassIdentifier: Assembly-CSharp::ChangingCard.Battle.Presentation.BattleIconSet
+  abilities:
+  - Ability: 1
+    Sprite: {fileID: 21300000, guid: e463e64149fdf3845a4793b5f92ad07d, type: 3}
+  - Ability: 2
+    Sprite: {fileID: 21300000, guid: 58225dd6bdff29742adf187147da4569, type: 3}
+  - Ability: 3
+    Sprite: {fileID: 21300000, guid: 2dd51bf2cb2884f448e36b5869ae6290, type: 3}
+  - Ability: 4
+    Sprite: {fileID: 21300000, guid: 5cb22d256db656f4db9b4942bdd37bbc, type: 3}
+  - Ability: 5
+    Sprite: {fileID: 21300000, guid: 0f7a42968aaefcd47b0072dd10fc215e, type: 3}
+  - Ability: 6
+    Sprite: {fileID: 21300000, guid: 459b77b0ee4dbfb469b413c224727578, type: 3}
+  - Ability: 7
+    Sprite: {fileID: 21300000, guid: 5aaa5481e03df1546aac4ce7b1238e6f, type: 3}
+  - Ability: 8
+    Sprite: {fileID: 21300000, guid: 1bde060f0a6e4b94ab6714f585da2a1d, type: 3}
+  - Ability: 9
+    Sprite: {fileID: 21300000, guid: 4ae43b37757fe244489750a2778bc391, type: 3}
+  - Ability: 10
+    Sprite: {fileID: 21300000, guid: 4736ee223b7cb9f4aafbafd53f10467c, type: 3}
+  - Ability: 11
+    Sprite: {fileID: 21300000, guid: 778cc6ef6d5d46742bc56e77d641e636, type: 3}
+  - Ability: 12
+    Sprite: {fileID: 21300000, guid: b63d9270e0c839044b0cb29cb4eb71ee, type: 3}
+  - Ability: 13
+    Sprite: {fileID: 21300000, guid: 693c721950cbba94baef15497768f753, type: 3}
+  - Ability: 14
+    Sprite: {fileID: 21300000, guid: ead5f2302899bf446aaceb4850701dce, type: 3}
+  - Ability: 15
+    Sprite: {fileID: 21300000, guid: d37d09dca1eb00d4ab6a5239f9ba1c03, type: 3}
+  - Ability: 16
+    Sprite: {fileID: 21300000, guid: 1d891300e7347584c98d8925a4fa4c49, type: 3}
+  consumables:
+  - Type: 0
+    Sprite: {fileID: 21300000, guid: 8b9b9eaf9a79fef419c370c1aab626d5, type: 3}
+  - Type: 1
+    Sprite: {fileID: 21300000, guid: dcd4253154394f14cb8538078066e030, type: 3}
+  - Type: 2
+    Sprite: {fileID: 21300000, guid: 101f3789f8878d3418704e487a105d3e, type: 3}
+  - Type: 3
+    Sprite: {fileID: 21300000, guid: be4e1bd477e8d424fae38edf4a6e00c4, type: 3}
+  - Type: 4
+    Sprite: {fileID: 21300000, guid: d2208216c4d5306498fd94b3db4ec19f, type: 3}
+  activeItems:
+  - Type: 0
+    Sprite: {fileID: 21300000, guid: 78b9eedd35f615b439eb3ff10d37fd84, type: 3}
+  - Type: 1
+    Sprite: {fileID: 21300000, guid: 1f01322fd85546f418610a4e35f016a0, type: 3}
+  fallback: {fileID: 21300000, guid: 78e545f162241704fbe8758788a8fe43, type: 3}

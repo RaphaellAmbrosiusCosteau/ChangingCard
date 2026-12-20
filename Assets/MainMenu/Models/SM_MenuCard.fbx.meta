@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MAT_Brass
+    second: {fileID: 2100000, guid: 133434a8a37185f479bfb2443fda807d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: MAT_CardBack
     second: {fileID: 2100000, guid: 58deb406d81590f40a4825d232c03a75, type: 2}
   - first:
@@ -14,6 +19,66 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: MAT_CardFace
     second: {fileID: 2100000, guid: 33e4f2080240a344db484d17027c9a87, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Ceramic
+    second: {fileID: 2100000, guid: 759481f50fb7ff04889e3b292f362c94, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_FlowerCenter
+    second: {fileID: 2100000, guid: 71da196e19915b24ab611c5b0442f3d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_LampShade_Cream
+    second: {fileID: 2100000, guid: 1144aededb211c245a8c7b3b902e0fdd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_LightOak
+    second: {fileID: 2100000, guid: e23e402c09549cb48872ab1cd5f9e4f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_PaintWhite
+    second: {fileID: 2100000, guid: ef64424048f377c408f2662b375dd6eb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Petal
+    second: {fileID: 2100000, guid: 742c75ffcc47b8c4089f6efa93dd71de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_SofaFabric
+    second: {fileID: 2100000, guid: 83d569548bc76824f94bf50f242f4149, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_SofaFabricDark
+    second: {fileID: 2100000, guid: 85da3600e0c4c714c98c871ba67650aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Stem
+    second: {fileID: 2100000, guid: 0ad7f854b3f43b84586e91d51870cd94, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_TableGlass
+    second: {fileID: 2100000, guid: 6ef3623b83a9282469d2a7af7d9dbb0d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_TitleLetters
+    second: {fileID: 2100000, guid: e895bee7554437d44ac47f74e6f60014, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Walnut
+    second: {fileID: 2100000, guid: c1964dbe5a5bcd847934cce33d351e99, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
