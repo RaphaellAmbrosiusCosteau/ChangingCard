@@ -12,10 +12,7 @@ namespace ChangingCard.Battle.Presentation
     {
         [SerializeField] private Camera pointerCamera;
         [SerializeField] private BattleBoardView board;
-        [SerializeField] private BattleRules rules = new BattleRules();
-        [SerializeField, Min(1)] private int bossHealth = 10;
-        [SerializeField] private CardDefinition[] playerCards;
-        [SerializeField] private CardDefinition[] startingOpponents;
+        [SerializeField] private BattleConfig config;
         [SerializeField] private Button endTurn;
         [SerializeField] private Button restart;
         [SerializeField] private Text stats;
@@ -30,10 +27,9 @@ namespace ChangingCard.Battle.Presentation
         /// <summary>Проверяет связи сцены, подключает кнопки и открывает бой.</summary>
         private void Awake()
         {
-            if (pointerCamera == null || rules == null || board == null || !board.HasValidSetup(rules.LaneCount)
-                || endTurn == null || restart == null || stats == null || status == null || cardDetails == null
-                || playerCards == null || playerCards.Length == 0 || System.Array.Exists(playerCards, card => card == null)
-                || startingOpponents == null || startingOpponents.Length != rules.LaneCount || bossHealth < 1)
+            if (pointerCamera == null || config == null || config.Boss == null || config.PlayerDeck == null
+                || board == null || !board.HasValidSetup(config.Rules.LaneCount)
+                || endTurn == null || restart == null || stats == null || status == null || cardDetails == null)
             {
                 Debug.LogError("BattleController: проверьте настройки боя и ссылки сцены.", this);
                 enabled = false;
@@ -59,7 +55,7 @@ namespace ChangingCard.Battle.Presentation
             }
         }
 
-        /// <summary>Обрабатывает переключение в резерве и выбор свободной линии мышью.</summary>
+        /// <summary>Обрабатывает переключение в руке и выбор свободной линии мышью.</summary>
         private void Update()
         {
             if (pointerCamera.orthographic)
@@ -72,10 +68,10 @@ namespace ChangingCard.Battle.Presentation
                 return;
             }
 
-            if (Keyboard.current?.tabKey.wasPressedThisFrame == true && Engine.Player.Reserve.Count > 1)
+            if (Keyboard.current?.tabKey.wasPressedThisFrame == true && Engine.Player.Hand.Count > 1)
             {
-                selectedIndex = (selectedIndex + 1) % Engine.Player.Reserve.Count;
-                RefreshReserve();
+                selectedIndex = (selectedIndex + 1) % Engine.Player.Hand.Count;
+                RefreshHand();
                 return;
             }
 
@@ -96,7 +92,7 @@ namespace ChangingCard.Battle.Presentation
         /// <summary>Создаёт новую партию в начальной расстановке.</summary>
         private void StartBattle()
         {
-            Engine = new BattleEngine(rules, bossHealth, playerCards, startingOpponents);
+            Engine = new BattleEngine(config, null, System.Environment.TickCount);
             Engine.StartBattle();
             Engine.DrainEvents();
             selectedIndex = 0;
@@ -107,9 +103,9 @@ namespace ChangingCard.Battle.Presentation
         /// <param name="lane">Индекс линии игрока.</param>
         private void PlayCard(int lane)
         {
-            IReadOnlyList<CardInstance> reserve = Engine.Player.Reserve;
-            CardInstance card = reserve.Count > 0 ? reserve[selectedIndex] : null;
-            ActionResult result = Engine.PlayCard(card, lane);
+            IReadOnlyList<CardInstance> hand = Engine.Player.Hand;
+            CardInstance card = hand.Count > 0 ? hand[selectedIndex] : null;
+            ActionResult result = Engine.PlayCard(card, lane, Engine.SuggestPlayChoice(card, lane));
             if (!result.Success)
             {
                 status.text = result.Reason;
@@ -117,7 +113,7 @@ namespace ChangingCard.Battle.Presentation
             }
 
             Engine.DrainEvents();
-            selectedIndex = reserve.Count == 0 ? 0 : Mathf.Min(selectedIndex, reserve.Count - 1);
+            selectedIndex = hand.Count == 0 ? 0 : Mathf.Min(selectedIndex, hand.Count - 1);
             Refresh($"{card.Definition.DisplayName} · Линия {lane + 1}");
         }
 
@@ -145,21 +141,22 @@ namespace ChangingCard.Battle.Presentation
         private void Refresh(string message)
         {
             board.Sync(Engine);
-            stats.text = $"Раунд {Engine.Round}     Игрок {Engine.Player.Health}/{Engine.Player.MaxHealth}     Противник {Engine.Boss.Health}/{Engine.Boss.MaxHealth}";
+            stats.text = $"Раунд {Engine.Round}   Игрок {Engine.Player.Health}/{Engine.Player.MaxHealth}   Противник {Engine.Boss.Health}/{Engine.Boss.MaxHealth}   Энергия {Engine.Player.Energy}/{Engine.Rules.MaxEnergy}";
             status.text = message;
             endTurn.interactable = !Engine.IsFinished;
-            RefreshReserve();
+            RefreshHand();
         }
 
-        /// <summary>Показывает следующую карту из резерва и её характеристики.</summary>
-        private void RefreshReserve()
+        /// <summary>Показывает следующую карту из руки и её характеристики.</summary>
+        private void RefreshHand()
         {
-            IReadOnlyList<CardInstance> reserve = Engine.Player.Reserve;
-            CardInstance card = reserve.Count > 0 && !Engine.IsFinished ? reserve[selectedIndex] : null;
+            IReadOnlyList<CardInstance> hand = Engine.Player.Hand;
+            selectedIndex = Mathf.Clamp(selectedIndex, 0, Mathf.Max(0, hand.Count - 1));
+            CardInstance card = hand.Count > 0 && !Engine.IsFinished ? hand[selectedIndex] : null;
             board.ShowReserve(card);
             cardDetails.text = card != null
-                ? $"{card.Definition.DisplayName} · Атака {card.BaseAttack} · Здоровье {card.Health} · Резерв {reserve.Count}"
-                : Engine.IsFinished ? string.Empty : "Резерв пуст.";
+                ? $"{card.Definition.DisplayName} · Атака {card.BaseAttack} · Здоровье {card.Health} · Цена {Engine.GetPlayCost(card)} · Рука {hand.Count} · Колода {Engine.Player.Deck.Count} · Сброс {Engine.Player.Discard.Count}"
+                : Engine.IsFinished ? string.Empty : "Рука пуста.";
         }
 
         /// <summary>Собирает короткий итог раунда по боевым событиям.</summary>

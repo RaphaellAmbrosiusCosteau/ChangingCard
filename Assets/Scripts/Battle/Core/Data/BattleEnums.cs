@@ -1,9 +1,14 @@
 namespace ChangingCard.Battle
 {
-    /// <summary>Цветовое оформление карты. Числа сохраняются в ассетах карт.</summary>
+    /// <summary>
+    /// Фракция карты: только оформление (цвет рамки, подпись, стиль портрета). Наборы карт, коллекция и колоды игрока
+    /// опираются на <see cref="CardDefinition.Id"/>, а не на фракцию: карты разных фракций свободно смешиваются в колоде.
+    /// Новая фракция — новое значение здесь, её карты и, если она выдаётся за босса, набор <see cref="CardSetDefinition"/>.
+    /// Значения хранятся в ассетах — не переставлять и не удалять.
+    /// </summary>
     public enum Faction
     {
-        /// <summary>Устаревшее значение для сохранения совместимости с ассетами.</summary>
+        /// <summary>Устаревшая: карты айтишников выведены из игры (их Id переносятся, см. <see cref="CardCatalog.RetiredCards"/>).</summary>
         ItSpecialists = 0,
 
         /// <summary>Устаревшая: карты богатырей выведены из игры.</summary>
@@ -44,14 +49,21 @@ namespace ChangingCard.Battle
         /// <summary>Бой ещё не начат.</summary>
         NotStarted = 0,
 
-        /// <summary>Розыгрыш карт игроком.</summary>
+        /// <summary>Ход игрока: взятие карт, розыгрыш, предметы.</summary>
         PlayerTurn = 1,
+
+        /// <summary>Ход босса.</summary>
+        BossTurn = 2,
 
         /// <summary>Одновременные атаки.</summary>
         Combat = 3,
 
         /// <summary>Бой завершён победой или поражением.</summary>
-        Finished = 4
+        Finished = 4,
+
+        /// <summary>Особая атака босса в начале раунда: ход игрока ждёт итога QTE (<see cref="BattleEngine.ActiveQte"/>),
+        /// действия недоступны.</summary>
+        BossSpecial = 5
     }
 
     /// <summary>
@@ -62,10 +74,62 @@ namespace ChangingCard.Battle
         /// <summary>Бой продолжается.</summary>
         None = 0,
 
-        /// <summary>Игрок выиграл бой.</summary>
+        /// <summary>Здоровье босса упало до нуля.</summary>
         Victory = 1,
 
-        /// <summary>Игрок проиграл бой.</summary>
+        /// <summary>Здоровье игрока упало до нуля.</summary>
         Defeat = 2
+    }
+
+    /// <summary>
+    /// Какую цель требует действие (предмет, способность).
+    /// </summary>
+    public enum TargetKind
+    {
+        /// <summary>Цель не нужна.</summary>
+        None = 0,
+
+        /// <summary>Своя карта на поле.</summary>
+        OwnCard = 1,
+
+        /// <summary>Карта противника на поле.</summary>
+        EnemyCard = 2
+    }
+
+    /// <summary>
+    /// Зона стороны, в которой лежит карта боя. Карта всегда находится ровно в одной зоне своего владельца.
+    /// </summary>
+    public enum CardZone
+    {
+        /// <summary>Карты нет ни в одной зоне стороны.</summary>
+        None = 0,
+
+        /// <summary>Колода добора.</summary>
+        Deck = 1,
+
+        /// <summary>Рука.</summary>
+        Hand = 2,
+
+        /// <summary>Линия на поле.</summary>
+        Board = 3,
+
+        /// <summary>Сброс.</summary>
+        Discard = 4
+    }
+
+    /// <summary>
+    /// Вспомогательные операции над сторонами боя.
+    /// </summary>
+    public static class BattleSideExtensions
+    {
+        /// <summary>
+        /// Возвращает противоположную сторону.
+        /// </summary>
+        /// <param name="side">Исходная сторона.</param>
+        /// <returns>Сторона соперника.</returns>
+        public static BattleSide Opponent(this BattleSide side)
+        {
+            return side == BattleSide.Player ? BattleSide.Boss : BattleSide.Player;
+        }
     }
 }

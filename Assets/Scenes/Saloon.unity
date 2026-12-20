@@ -6096,20 +6096,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ChangingCard.Battle.Presentation::ChangingCard.Battle.Presentation.BattleController
   pointerCamera: {fileID: 775523666}
   board: {fileID: 306136605}
-  rules:
-    playerHealth: 20
-    laneCount: 5
-    maxPlaysPerRound: 5
-  bossHealth: 10
-  playerCards:
-  - {fileID: 11400000, guid: dd50015d3a61591459126dec2021c68c, type: 2}
-  - {fileID: 11400000, guid: 0e34067475ade674d932b487f7f0305d, type: 2}
-  startingOpponents:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 11400000, guid: dd50015d3a61591459126dec2021c68c, type: 2}
-  - {fileID: 0}
-  - {fileID: 0}
+  config: {fileID: 11400000, guid: b6c259f41a7d8904297565a8b5ddd20f, type: 2}
   endTurn: {fileID: 1889757256}
   restart: {fileID: 163030508}
   stats: {fileID: 1486204509}

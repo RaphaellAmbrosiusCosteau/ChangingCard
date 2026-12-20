@@ -17,9 +17,9 @@ namespace ChangingCard.Battle.Tests
     /// <summary>Проверяет начало боя, ввод, состояние интерфейса и повторную партию.</summary>
     public sealed class BattleSceneTests
     {
-        /// <summary>Выбирает и размещает карты, проводит бой до победы и восстанавливает начальное состояние.</summary>
+        /// <summary>Выбирает карту из руки, расходует энергию, добирает карту и начинает новую партию.</summary>
         [UnityTest]
-        public IEnumerator MousePlacesCardsAndEndTurnButtonResolvesBattle()
+        public IEnumerator MousePlaysCardFromHandAndEndTurnDrawsNextCard()
         {
             yield return SceneManager.LoadSceneAsync("Saloon", LoadSceneMode.Single);
             yield return null;
@@ -36,8 +36,9 @@ namespace ChangingCard.Battle.Tests
             Assert.That(GraphicsSettings.currentRenderPipeline.GetType().Name, Is.EqualTo("UniversalRenderPipelineAsset"));
             BattleEngine engine = controller.Engine;
             Assert.That(engine.Round, Is.EqualTo(1));
-            Assert.That(engine.Boss.GetLane(2).Definition.Id, Is.EqualTo("wr_recruit"));
-            Assert.That(engine.Player.Reserve, Has.Count.EqualTo(2));
+            Assert.That(engine.Player.Hand, Has.Count.EqualTo(4));
+            Assert.That(engine.Player.Deck.Count, Is.EqualTo(14));
+            Assert.That(engine.Player.Energy, Is.EqualTo(engine.Rules.StartingEnergy));
 
             var settings = InputSystem.settings;
             var previousBackground = settings.backgroundBehavior;
@@ -53,54 +54,55 @@ namespace ChangingCard.Battle.Tests
 
             try
             {
-                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
-                InputSystem.Update();
-                Assert.That(keyboard.tabKey.wasPressedThisFrame, Is.False);
-                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Tab));
-                InputSystem.Update();
-                controller.SendMessage("Update");
-                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                CardInstance selected = engine.Player.Hand.First(card =>
+                    engine.CanPlayAt(card, 0).Success &&
+                    (engine.GetPlayChoiceKind(card, 0) == AbilityChoiceKind.None || engine.CheckPlayChoice(card, 0, engine.SuggestPlayChoice(card, 0)).Success));
+                int initialIndex = engine.Player.Hand.ToList().IndexOf(selected);
+                int handCount = engine.Player.Hand.Count;
+                int energy = engine.Player.Energy;
+                int cost = engine.GetPlayCost(selected);
+                for (int i = 0; i < initialIndex; i++)
+                {
+                    InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                    InputSystem.Update();
+                    InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Tab));
+                    InputSystem.Update();
+                    controller.SendMessage("Update");
+                }
 
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                InputSystem.Update();
                 ClickLane(controller, mouse, BattleSide.Boss, 0);
-                Assert.That(engine.Player.Reserve, Has.Count.EqualTo(2));
+                Assert.That(engine.Player.Hand, Has.Count.EqualTo(handCount));
 
                 ClickLane(controller, mouse, BattleSide.Player, 0);
-                CardInstance swordsman = engine.Player.GetLane(0);
-                Assert.That(swordsman.Definition.Id, Is.EqualTo("wr_swordsman"));
-                var view = Object.FindObjectsByType<BattleCardView>().Single(card => card.Card == swordsman);
-                Assert.That(view.transform.Find("Name").GetComponent<TMP_Text>().text, Is.EqualTo("Мечник"));
-                Assert.That(view.transform.Find("Health").GetComponent<TMP_Text>().text, Is.EqualTo("4"));
+                Assert.That(engine.Player.GetLane(0), Is.SameAs(selected));
+                CollectionAssert.DoesNotContain(engine.Player.Hand.ToList(), selected);
+                Assert.That(engine.Player.Energy, Is.LessThanOrEqualTo(energy - cost));
+                var view = Object.FindObjectsByType<BattleCardView>().Single(card => card.Card == selected);
+                Assert.That(view.transform.Find("Name").GetComponent<TMP_Text>().text, Is.EqualTo(selected.Definition.DisplayName));
+                Assert.That(view.transform.Find("Health").GetComponent<TMP_Text>().text, Is.EqualTo(selected.Health.ToString()));
                 var lane = Object.FindObjectsByType<BattleLaneView>()
                     .Single(item => item.Side == BattleSide.Player && item.LaneIndex == 0);
                 Assert.That(Vector3.Distance(view.transform.position, lane.CardPosition), Is.LessThan(0.001f));
                 var portraitProperties = new MaterialPropertyBlock();
                 view.transform.Find("Portrait").GetComponent<Renderer>().GetPropertyBlock(portraitProperties);
-                Assert.That(portraitProperties.GetTexture("_BaseMap"), Is.SameAs(swordsman.Definition.Portrait));
+                Assert.That(portraitProperties.GetTexture("_BaseMap"), Is.SameAs(selected.Definition.Portrait));
 
+                int countAfterPlay = engine.Player.Hand.Count;
                 ClickLane(controller, mouse, BattleSide.Player, 0);
-                Assert.That(engine.Player.Reserve, Has.Count.EqualTo(1));
-                Assert.That(GameObject.Find("Статус карты").GetComponent<Text>().text, Does.Contain("занята"));
-
-                ClickLane(controller, mouse, BattleSide.Player, 1);
-                Assert.That(engine.Player.GetLane(1).Definition.Id, Is.EqualTo("wr_recruit"));
-                Assert.That(engine.Player.Reserve, Is.Empty);
+                Assert.That(engine.Player.Hand, Has.Count.EqualTo(countAfterPlay));
 
                 Button endTurn = GameObject.Find("EndTurn").GetComponent<Button>();
+                int deckBefore = engine.Player.Deck.Count;
                 ClickButton(endTurn);
                 Assert.That(engine.Round, Is.EqualTo(2));
-                Assert.That(engine.Player.Health, Is.EqualTo(18));
-                Assert.That(engine.Boss.Health, Is.EqualTo(10));
-                ClickButton(endTurn);
-                Assert.That(engine.Boss.Health, Is.EqualTo(5));
-                ClickButton(endTurn);
-                Assert.That(engine.Outcome, Is.EqualTo(BattleOutcome.Victory));
-                Assert.That(endTurn.interactable, Is.False);
-                Assert.That(GameObject.Find("Статус карты").GetComponent<Text>().text, Does.Contain("Победа"));
+                Assert.That(engine.Player.Deck.Count, Is.LessThan(deckBefore));
 
                 ClickButton(GameObject.Find("RestartBattle").GetComponent<Button>());
                 Assert.That(controller.Engine, Is.Not.SameAs(engine));
                 Assert.That(controller.Engine.Round, Is.EqualTo(1));
-                Assert.That(controller.Engine.Player.Reserve, Has.Count.EqualTo(2));
+                Assert.That(controller.Engine.Player.Hand, Has.Count.EqualTo(4));
                 Assert.That(controller.Engine.Player.GetLane(0), Is.Null);
                 Assert.That(endTurn.interactable, Is.True);
                 GameObject rig = GameObject.Find("CameraRig");
