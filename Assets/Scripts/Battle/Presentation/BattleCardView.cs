@@ -8,8 +8,8 @@ namespace ChangingCard.Battle.Presentation
     [DisallowMultipleComponent]
     public sealed class BattleCardView : MonoBehaviour
     {
-        private static readonly int ColorId = Shader.PropertyToID("_Color");
-        private static readonly int TextureId = Shader.PropertyToID("_MainTex");
+        private static readonly int ColorId = Shader.PropertyToID("_BaseColor");
+        private static readonly int TextureId = Shader.PropertyToID("_BaseMap");
         private static readonly Color Ink = new Color(0.20f, 0.12f, 0.07f);
         private static readonly Color Parchment = new Color(0.95f, 0.88f, 0.70f);
 

@@ -9,6 +9,7 @@ namespace ChangingCard.Battle.Presentation
     {
         [SerializeField] private BattleSide side;
         [SerializeField, Min(0)] private int laneIndex;
+        [SerializeField] private Transform cardAnchor;
         [SerializeField] private BoxCollider hitCollider;
 
         /// <summary>Сторона, которой принадлежит линия.</summary>
@@ -18,6 +19,8 @@ namespace ChangingCard.Battle.Presentation
         public int LaneIndex => laneIndex;
 
         /// <summary>Точка в центре линии над поверхностью стола.</summary>
-        public Vector3 CardPosition => hitCollider.bounds.center + Vector3.up * (hitCollider.bounds.extents.y + 0.045f);
+        public Vector3 CardPosition => cardAnchor != null
+            ? cardAnchor.position
+            : hitCollider.bounds.center + Vector3.up * (hitCollider.bounds.extents.y + 0.045f);
     }
 }

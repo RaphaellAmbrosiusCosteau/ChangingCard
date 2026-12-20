@@ -6,12 +6,11 @@ namespace ChangingCard.Battle.Presentation
     [DisallowMultipleComponent]
     public sealed class BattleBoardView : MonoBehaviour
     {
-        private const float TableCardScale = 8f;
-
         [SerializeField] private BattleCardView cardPrefab;
         [SerializeField] private BattleCardView reserveCard;
         [SerializeField] private BattleLaneView[] playerLanes;
         [SerializeField] private BattleLaneView[] bossLanes;
+        [SerializeField, Min(0.1f)] private float tableCardScale = 8f;
 
         private BattleCardView[] playerCards;
         private BattleCardView[] bossCards;
@@ -93,7 +92,7 @@ namespace ChangingCard.Battle.Presentation
                 if (view == null)
                 {
                     view = Instantiate(cardPrefab, lanes[i].CardPosition, Quaternion.Euler(90f, 0f, 0f), transform);
-                    view.transform.localScale = Vector3.one * TableCardScale;
+                    view.transform.localScale = Vector3.one * tableCardScale;
                     view.GetComponent<BoxCollider>().enabled = false;
                     views[i] = view;
                 }

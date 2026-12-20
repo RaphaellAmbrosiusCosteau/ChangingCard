@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
@@ -20,13 +21,19 @@ namespace ChangingCard.Battle.Tests
         [UnityTest]
         public IEnumerator MousePlacesCardsAndEndTurnButtonResolvesBattle()
         {
-            yield return SceneManager.LoadSceneAsync("Battle", LoadSceneMode.Single);
+            yield return SceneManager.LoadSceneAsync("Saloon", LoadSceneMode.Single);
             yield return null;
 
             var controller = Object.FindAnyObjectByType<BattleController>();
             Assert.That(controller, Is.Not.Null);
             Assert.That(Camera.main, Is.Not.Null);
             Assert.That(Object.FindObjectsByType<BattleLaneView>(), Has.Length.EqualTo(10));
+            Assert.That(GameObject.Find("BarCounter"), Is.Not.Null);
+            Assert.That(GameObject.Find("BackBarDressing"), Is.Not.Null);
+            Renderer bossPortrait = GameObject.Find("BossPortrait").GetComponent<Renderer>();
+            Assert.That(bossPortrait.sharedMaterial.shader.name, Does.Contain("Ink Paper"));
+            Assert.That(GraphicsSettings.currentRenderPipeline, Is.Not.Null);
+            Assert.That(GraphicsSettings.currentRenderPipeline.GetType().Name, Is.EqualTo("UniversalRenderPipelineAsset"));
             BattleEngine engine = controller.Engine;
             Assert.That(engine.Round, Is.EqualTo(1));
             Assert.That(engine.Boss.GetLane(2).Definition.Id, Is.EqualTo("wr_recruit"));
@@ -54,21 +61,27 @@ namespace ChangingCard.Battle.Tests
                 controller.SendMessage("Update");
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
 
-                ClickLane(controller, mouse, -2f, 1f);
+                ClickLane(controller, mouse, BattleSide.Boss, 0);
                 Assert.That(engine.Player.Reserve, Has.Count.EqualTo(2));
 
-                ClickLane(controller, mouse, -2f, -1f);
+                ClickLane(controller, mouse, BattleSide.Player, 0);
                 CardInstance swordsman = engine.Player.GetLane(0);
                 Assert.That(swordsman.Definition.Id, Is.EqualTo("wr_swordsman"));
                 var view = Object.FindObjectsByType<BattleCardView>().Single(card => card.Card == swordsman);
                 Assert.That(view.transform.Find("Name").GetComponent<TMP_Text>().text, Is.EqualTo("Мечник"));
                 Assert.That(view.transform.Find("Health").GetComponent<TMP_Text>().text, Is.EqualTo("4"));
+                var lane = Object.FindObjectsByType<BattleLaneView>()
+                    .Single(item => item.Side == BattleSide.Player && item.LaneIndex == 0);
+                Assert.That(Vector3.Distance(view.transform.position, lane.CardPosition), Is.LessThan(0.001f));
+                var portraitProperties = new MaterialPropertyBlock();
+                view.transform.Find("Portrait").GetComponent<Renderer>().GetPropertyBlock(portraitProperties);
+                Assert.That(portraitProperties.GetTexture("_BaseMap"), Is.SameAs(swordsman.Definition.Portrait));
 
-                ClickLane(controller, mouse, -2f, -1f);
+                ClickLane(controller, mouse, BattleSide.Player, 0);
                 Assert.That(engine.Player.Reserve, Has.Count.EqualTo(1));
                 Assert.That(GameObject.Find("Статус карты").GetComponent<Text>().text, Does.Contain("занята"));
 
-                ClickLane(controller, mouse, -1f, -1f);
+                ClickLane(controller, mouse, BattleSide.Player, 1);
                 Assert.That(engine.Player.GetLane(1).Definition.Id, Is.EqualTo("wr_recruit"));
                 Assert.That(engine.Player.Reserve, Is.Empty);
 
@@ -90,6 +103,18 @@ namespace ChangingCard.Battle.Tests
                 Assert.That(controller.Engine.Player.Reserve, Has.Count.EqualTo(2));
                 Assert.That(controller.Engine.Player.GetLane(0), Is.Null);
                 Assert.That(endTurn.interactable, Is.True);
+                GameObject rig = GameObject.Find("CameraRig");
+                Transform overview = rig.transform.Find("ViewPoint_Overview");
+                Transform normal = rig.transform.Find("ViewPoint_Normal");
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.W));
+                InputSystem.Update();
+                rig.SendMessage("Update");
+                yield return WaitForCamera(overview);
+
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.S));
+                InputSystem.Update();
+                rig.SendMessage("Update");
+                yield return WaitForCamera(normal);
                 LogAssert.NoUnexpectedReceived();
             }
             finally
@@ -107,11 +132,17 @@ namespace ChangingCard.Battle.Tests
         /// <summary>Передаёт контроллеру нажатие мышью в центре указанной линии.</summary>
         /// <param name="controller">Контроллер активной сцены.</param>
         /// <param name="mouse">Виртуальная мышь теста.</param>
-        /// <param name="x">Координата столбца.</param>
-        /// <param name="z">Координата ряда.</param>
-        private static void ClickLane(BattleController controller, Mouse mouse, float x, float z)
+        /// <param name="side">Сторона выбранной линии.</param>
+        /// <param name="index">Индекс линии в ряду.</param>
+        private static void ClickLane(BattleController controller, Mouse mouse, BattleSide side, int index)
         {
-            Vector2 point = Camera.main.WorldToScreenPoint(new Vector3(x, 0.08f, z));
+            var lane = Object.FindObjectsByType<BattleLaneView>()
+                .Single(item => item.Side == side && item.LaneIndex == index);
+            Bounds bounds = lane.GetComponent<BoxCollider>().bounds;
+            var target = new Vector3(bounds.center.x, bounds.max.y, bounds.center.z);
+            Vector3 projected = Camera.main.WorldToScreenPoint(target);
+            Assert.That(projected.z, Is.GreaterThan(0f));
+            Vector2 point = projected;
             InputSystem.QueueStateEvent(mouse, new MouseState { position = point });
             InputSystem.Update();
             Assert.That(mouse.leftButton.wasPressedThisFrame, Is.False);
@@ -121,6 +152,19 @@ namespace ChangingCard.Battle.Tests
             controller.SendMessage("Update");
         }
 
+        /// <summary>Проверяет, что камера доходит до исходной точки ракурса.</summary>
+        /// <param name="view">Точка ракурса в салуне.</param>
+        private static IEnumerator WaitForCamera(Transform view)
+        {
+            float deadline = Time.realtimeSinceStartup + 4f;
+            while (Vector3.Distance(Camera.main.transform.position, view.position) > 0.02f
+                   && Time.realtimeSinceStartup < deadline)
+            {
+                yield return null;
+            }
+
+            Assert.That(Vector3.Distance(Camera.main.transform.position, view.position), Is.LessThanOrEqualTo(0.02f));
+        }
         /// <summary>Передаёт кнопке стандартное событие клика пользовательского интерфейса.</summary>
         /// <param name="button">Кнопка сцены.</param>
         private static void ClickButton(Button button)

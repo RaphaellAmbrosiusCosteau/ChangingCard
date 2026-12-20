@@ -62,7 +62,11 @@ namespace ChangingCard.Battle.Presentation
         /// <summary>Обрабатывает переключение в резерве и выбор свободной линии мышью.</summary>
         private void Update()
         {
-            pointerCamera.orthographicSize = Mathf.Max(3.55f, 4.65f / pointerCamera.aspect);
+            if (pointerCamera.orthographic)
+            {
+                pointerCamera.orthographicSize = Mathf.Max(3.55f, 4.65f / pointerCamera.aspect);
+            }
+
             if (Engine.IsFinished)
             {
                 return;
