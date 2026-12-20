@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ade64b85af5e4d7459fb34c1b2ce674d, type: 3}
+  m_Name: Deck_ForestCreatures
+  m_EditorClassIdentifier: ChangingCard.Battle.Core::ChangingCard.Battle.DeckDefinition
+  displayName: "\u041B\u0435\u0441\u043D\u044B\u0435 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0430"
+  faction: 4
+  entries:
+  - card: {fileID: 11400000, guid: 97856c20d9f2d4645ac3150b696fdf45, type: 2}
+    copies: 2
+  - card: {fileID: 11400000, guid: 05075f364e2dcb14cb383f2709797be1, type: 2}
+    copies: 2
+  - card: {fileID: 11400000, guid: def18ae0c32b84f458b89840b2215ecc, type: 2}
+    copies: 2
+  - card: {fileID: 11400000, guid: 188f3e17f1da7bd46a4a490aebe185c7, type: 2}
+    copies: 2
+  - card: {fileID: 11400000, guid: d804c24c23e47e64a85e3a8b4f7122e4, type: 2}
+    copies: 2
+  - card: {fileID: 11400000, guid: 8850e751a490b2e4fb45db7d4a11fdec, type: 2}
+    copies: 2
+  - card: {fileID: 11400000, guid: 07138ce5d6905f04c92a4d26519dde74, type: 2}
+    copies: 2
+  - card: {fileID: 11400000, guid: ddcf3ea1fcf31aa4d9676a63e317f42c, type: 2}
+    copies: 2
+  - card: {fileID: 11400000, guid: b4a440ad828befe4e9bfdd5d809c4ad0, type: 2}
+    copies: 2
+  - card: {fileID: 11400000, guid: c740a7e70a2018948a3d0850c0669f7d, type: 2}
+    copies: 2

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcabbd239624d5745833cb154384c07e, type: 3}
+  m_Name: WR_Shieldbearer
+  m_EditorClassIdentifier: ChangingCard.Battle.Core::ChangingCard.Battle.CardDefinition
+  id: wr_shieldbearer
+  displayName: "\u0429\u0438\u0442\u043E\u043D\u043E\u0441\u0435\u0446"
+  role: "\u0421\u0442\u0440\u043E\u0439"
+  faction: 5
+  cost: 3
+  attack: 1
+  health: 5
+  ability: 6
+  abilityValue: 1
+  abilities: []
+  customAbilityText: 
+  portrait: {fileID: 2800000, guid: 72725653f93bac345b9a13130257e6c9, type: 3}

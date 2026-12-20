@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40c99fe2c6ae5944596ec2f5bd850abe, type: 3}
+  m_Name: CardCatalog
+  m_EditorClassIdentifier: ChangingCard.Battle.Core::ChangingCard.Battle.CardCatalog
+  cards:
+  - {fileID: 11400000, guid: 97856c20d9f2d4645ac3150b696fdf45, type: 2}
+  - {fileID: 11400000, guid: 05075f364e2dcb14cb383f2709797be1, type: 2}
+  - {fileID: 11400000, guid: def18ae0c32b84f458b89840b2215ecc, type: 2}
+  - {fileID: 11400000, guid: 188f3e17f1da7bd46a4a490aebe185c7, type: 2}
+  - {fileID: 11400000, guid: d804c24c23e47e64a85e3a8b4f7122e4, type: 2}
+  - {fileID: 11400000, guid: 8850e751a490b2e4fb45db7d4a11fdec, type: 2}
+  - {fileID: 11400000, guid: 07138ce5d6905f04c92a4d26519dde74, type: 2}
+  - {fileID: 11400000, guid: ddcf3ea1fcf31aa4d9676a63e317f42c, type: 2}
+  - {fileID: 11400000, guid: b4a440ad828befe4e9bfdd5d809c4ad0, type: 2}
+  - {fileID: 11400000, guid: c740a7e70a2018948a3d0850c0669f7d, type: 2}
+  - {fileID: 11400000, guid: dd50015d3a61591459126dec2021c68c, type: 2}
+  - {fileID: 11400000, guid: 24ea31260feb0f144b7adb7866b8312e, type: 2}
+  - {fileID: 11400000, guid: 39856e81171a60f4587714623d13613c, type: 2}
+  - {fileID: 11400000, guid: c3e645bac6cc60e4a9792e3c54960475, type: 2}
+  - {fileID: 11400000, guid: 0e34067475ade674d932b487f7f0305d, type: 2}
+  - {fileID: 11400000, guid: ab0e977eaddba514dbcd256f3e435f47, type: 2}
+  - {fileID: 11400000, guid: 825b687e22db663408c2d94a288a6286, type: 2}
+  - {fileID: 11400000, guid: 38365f4717eb5814e9a7a0743e9f8671, type: 2}
+  - {fileID: 11400000, guid: 84307208988beee409fc869363f23770, type: 2}
+  - {fileID: 11400000, guid: b40179f05880f2e46bd41019314b7956, type: 2}
+  - {fileID: 11400000, guid: 81e539ee8a4b6784d8d18f9bcd88f39f, type: 2}
+  - {fileID: 11400000, guid: cdff80653cd21914bb102b2f12b5d7ad, type: 2}
+  - {fileID: 11400000, guid: be25f22002e7672439f6c7a7fe76d844, type: 2}
+  - {fileID: 11400000, guid: 7dc0fa8cdc8bf494c980400d135b53c9, type: 2}
+  - {fileID: 11400000, guid: b123d7058d7f7164694b2959a860eeaa, type: 2}
+  - {fileID: 11400000, guid: 1a366b32ca7762843899a71bfeb75b3d, type: 2}
+  retiredCards:
+  - oldId: it_intern
+    replacementId: wr_recruit
+  - oldId: it_developer
+    replacementId: wr_mercenary
+  - oldId: it_tester
+    replacementId: fr_witch
+  - oldId: it_sysadmin
+    replacementId: fr_herbalist
+  - oldId: it_engineer
+    replacementId: fr_navka
+  - oldId: it_teamlead
+    replacementId: wr_standard_bearer
+  - oldId: bg_ilya_muromets
+    replacementId: wr_fallen_knight
+  - oldId: bg_dobrynya_nikitich
+    replacementId: wr_shieldbearer
+  - oldId: bg_alyosha_popovich
+    replacementId: wr_spearman
+  - oldId: bg_ratibor
+    replacementId: wr_man_at_arms
+  - oldId: bg_svetozar
+    replacementId: wr_swordsman
+  - oldId: bg_mikula_selyaninovich
+    replacementId: fr_vodyanoy
+  - oldId: tt_aidar
+    replacementId: fr_leshy
+  - oldId: tt_bulat
+    replacementId: wr_archer
+  - oldId: tt_rustam
+    replacementId: fr_rusalka
+  - oldId: tt_kamil
+    replacementId: fr_kikimora
+  - oldId: tt_zarina
+    replacementId: wr_robber
+  - oldId: tt_tagir
+    replacementId: fr_werewolf

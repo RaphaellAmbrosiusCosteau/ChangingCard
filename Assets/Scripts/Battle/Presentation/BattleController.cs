@@ -27,7 +27,7 @@ namespace ChangingCard.Battle.Presentation
         /// <summary>Проверяет связи сцены, подключает кнопки и открывает бой.</summary>
         private void Awake()
         {
-            if (pointerCamera == null || config == null || config.Boss == null || config.PlayerDeck == null
+            if (pointerCamera == null || config == null || config.Boss == null || config.PlayerDeck == null || config.CardCatalog == null
                 || board == null || !board.HasValidSetup(config.Rules.LaneCount)
                 || endTurn == null || restart == null || stats == null || status == null || cardDetails == null)
             {
@@ -63,7 +63,7 @@ namespace ChangingCard.Battle.Presentation
                 pointerCamera.orthographicSize = Mathf.Max(3.55f, 4.65f / pointerCamera.aspect);
             }
 
-            if (Engine.IsFinished)
+            if (Engine == null || Engine.IsFinished)
             {
                 return;
             }
@@ -92,7 +92,17 @@ namespace ChangingCard.Battle.Presentation
         /// <summary>Создаёт новую партию в начальной расстановке.</summary>
         private void StartBattle()
         {
-            Engine = new BattleEngine(config, null, System.Environment.TickCount);
+            CardRegistry registry = config.CardCatalog.CreateRegistry();
+            CardCollection collection = CardCollection.FromDecks(config.StarterDecks);
+            DeckList list = DeckList.FromDefinition(config.PlayerDeck);
+            if (!BattleDeck.TryCreate(list, registry, collection, config.DeckRules, out BattleDeck deck, out DeckValidationResult validation))
+            {
+                status.text = validation.Issues[0].Message;
+                endTurn.interactable = false;
+                return;
+            }
+
+            Engine = new BattleEngine(config, null, System.Environment.TickCount, deck);
             Engine.StartBattle();
             Engine.DrainEvents();
             selectedIndex = 0;

@@ -31,9 +31,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e11ee091f4c45194786e74ad5c2d3498, type: 2}
   defaultActiveItem: {fileID: 0}
   activeItems: []
-  cardCatalog: {fileID: 0}
-  cardSets: []
-  starterDecks: []
+  cardCatalog: {fileID: 11400000, guid: 871416f049d17964e9e75cd07dba93d2, type: 2}
+  cardSets:
+  - {fileID: 11400000, guid: 8411b7adffbe3334685bb767fa0ea8ea, type: 2}
+  starterDecks:
+  - {fileID: 11400000, guid: 5f84ab9bcce1a6f4eb2a3f6fe86637b7, type: 2}
+  - {fileID: 11400000, guid: d9e731ce846e81f4b851d1ccc1d1b15d, type: 2}
   deckRules:
     minDeckSize: 12
     maxDeckSize: 20

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcabbd239624d5745833cb154384c07e, type: 3}
+  m_Name: FR_Navka
+  m_EditorClassIdentifier: ChangingCard.Battle.Core::ChangingCard.Battle.CardDefinition
+  id: fr_navka
+  displayName: "\u041D\u0430\u0432\u043A\u0430"
+  role: "\u041D\u0435\u0443\u043F\u043E\u043A\u043E\u0435\u043D\u043D\u0430\u044F"
+  faction: 4
+  cost: 3
+  attack: 2
+  health: 2
+  ability: 0
+  abilityValue: 0
+  abilities:
+  - trigger: 0
+    effect: 13
+    target: 12
+    condition: 0
+    amount: 0
+    charges: 0
+    usesPerRound: 0
+    cooldownRounds: 0
+    copyGenerations: 0
+    trapEffect: 2
+    trapAmount: 1
+    trapCharges: 1
+    customText: 
+  customAbilityText: 
+  portrait: {fileID: 2800000, guid: e936964be9d2c9346b198e5c582e0b82, type: 3}

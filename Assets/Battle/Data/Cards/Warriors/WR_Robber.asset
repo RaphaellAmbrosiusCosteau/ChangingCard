@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcabbd239624d5745833cb154384c07e, type: 3}
+  m_Name: WR_Robber
+  m_EditorClassIdentifier: ChangingCard.Battle.Core::ChangingCard.Battle.CardDefinition
+  id: wr_robber
+  displayName: "\u0420\u0430\u0437\u0431\u043E\u0439\u043D\u0438\u043A"
+  role: "\u041B\u0435\u0441\u043D\u043E\u0439 \u0442\u0430\u0442\u044C"
+  faction: 5
+  cost: 3
+  attack: 2
+  health: 2
+  ability: 15
+  abilityValue: 0
+  abilities: []
+  customAbilityText: 
+  portrait: {fileID: 2800000, guid: 002e3934903e7da4fb00f16552d1b997, type: 3}
