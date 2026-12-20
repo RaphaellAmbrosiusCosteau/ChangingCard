@@ -36,6 +36,8 @@ namespace ChangingCard.Battle.Tests
             Assert.That(GraphicsSettings.currentRenderPipeline.GetType().Name, Is.EqualTo("UniversalRenderPipelineAsset"));
             BattleEngine engine = controller.Engine;
             Assert.That(engine.Round, Is.EqualTo(1));
+            Assert.That(engine.BossPhases.Count, Is.EqualTo(3));
+            Assert.That(engine.Boss.Health, Is.EqualTo(15));
             Assert.That(engine.Player.Hand, Has.Count.EqualTo(4));
             Assert.That(engine.Player.Deck.Count, Is.EqualTo(14));
             Assert.That(engine.Player.Energy, Is.EqualTo(engine.Rules.StartingEnergy));

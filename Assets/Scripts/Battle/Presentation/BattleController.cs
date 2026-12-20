@@ -20,6 +20,7 @@ namespace ChangingCard.Battle.Presentation
         [SerializeField] private Text cardDetails;
 
         private int selectedIndex;
+        private int displayedPhase;
 
         /// <summary>Текущая партия.</summary>
         public BattleEngine Engine { get; private set; }
@@ -106,6 +107,7 @@ namespace ChangingCard.Battle.Presentation
             Engine.StartBattle();
             Engine.DrainEvents();
             selectedIndex = 0;
+            displayedPhase = Engine.BossPhases.CurrentIndex;
             Refresh("Выберите карту и свободную линию игрока.");
         }
 
@@ -151,7 +153,13 @@ namespace ChangingCard.Battle.Presentation
         private void Refresh(string message)
         {
             board.Sync(Engine);
-            stats.text = $"Раунд {Engine.Round}   Игрок {Engine.Player.Health}/{Engine.Player.MaxHealth}   Противник {Engine.Boss.Health}/{Engine.Boss.MaxHealth}   Энергия {Engine.Player.Energy}/{Engine.Rules.MaxEnergy}";
+            stats.text = $"Раунд {Engine.Round}   Игрок {Engine.Player.Health}/{Engine.Player.MaxHealth}   Фаза {Engine.BossPhases.CurrentIndex + 1}/{Engine.BossPhases.Count}: {Engine.Boss.Health}/{Engine.Boss.MaxHealth}   Энергия {Engine.Player.Energy}/{Engine.Rules.MaxEnergy}";
+            if (displayedPhase != Engine.BossPhases.CurrentIndex)
+            {
+                displayedPhase = Engine.BossPhases.CurrentIndex;
+                message = $"{Engine.BossPhases.Current.DisplayName}. {message}";
+            }
+
             status.text = message;
             endTurn.interactable = !Engine.IsFinished;
             RefreshHand();
